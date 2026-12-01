@@ -41,26 +41,33 @@ public class MPayToPPayAdapter implements PPay {
 
     @Override
     public void setCustCardNo(String custCardNo) {
-        throw new UnsupportedOperationException("Setter ainda nao implementado.");
+        mpay.setCreditCardNo(custCardNo);
     }
 
     @Override
     public void setCardOwnerName(String cardOwnerName) {
-        throw new UnsupportedOperationException("Setter ainda nao implementado.");
+        mpay.setCustomerName(cardOwnerName);
     }
 
     @Override
     public void setCardExpMonthDate(String cardExpMonthDate) {
-        throw new UnsupportedOperationException("Setter ainda nao implementado.");
+        if (cardExpMonthDate == null || cardExpMonthDate.isBlank()) {
+            mpay.setCardExpMonth(null);
+            mpay.setCardExpYear(null);
+            return;
+        }
+        String[] partes = cardExpMonthDate.split("/", 2);
+        mpay.setCardExpMonth(partes[0].trim());
+        mpay.setCardExpYear(partes.length > 1 ? partes[1].trim() : "");
     }
 
     @Override
     public void setCVVNo(Integer cVVNo) {
-        throw new UnsupportedOperationException("Setter ainda nao implementado.");
+        mpay.setCardCVVNo(cVVNo != null ? cVVNo.shortValue() : null);
     }
 
     @Override
     public void setTotalAmount(Double totalAmount) {
-        throw new UnsupportedOperationException("Setter ainda nao implementado.");
+        mpay.setAmount(totalAmount);
     }
 }
